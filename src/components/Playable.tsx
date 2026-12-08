@@ -113,7 +113,7 @@ export function Playable() {
         <span className="phone__island" aria-hidden="true" />
         {state === 'idle' ? (
           <button type="button" className="playable__poster" onClick={start}>
-            <Img id="card-duel-poster" alt="Card Duel gameplay" sizes="(max-width: 600px) 70vw, 320px" />
+            <Img id="card-duel-poster" alt={t.a11y.gamePoster} sizes="(max-width: 600px) 70vw, 320px" />
             <span className="playable__overlay">
               <span className="playable__play">
                 <Icon name="play" size={30} />
@@ -139,7 +139,7 @@ export function Playable() {
               key={run}
               ref={frameRef}
               src={profile.game}
-              title="Card Duel — playable ad"
+              title={t.a11y.gameFrame}
               allow="autoplay; fullscreen"
               onLoad={onLoad}
             />

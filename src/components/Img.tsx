@@ -14,7 +14,6 @@ interface Props {
 
 export const imgSrc = (id: string, w: number) => `./img/${id}-${w}.webp`;
 export const largestSrc = (id: string) => imgSrc(id, meta[id].widths.at(-1)!);
-export const imageMeta = (id: string) => meta[id];
 
 /** Responsive WebP with intrinsic size (no layout shift) and a blurred inline placeholder. */
 export function Img({ id, alt, sizes, className = '', eager = false }: Props) {

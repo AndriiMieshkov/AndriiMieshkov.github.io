@@ -3,27 +3,19 @@ import type { Highlight } from '../data/content';
 import { Gallery } from './Gallery';
 import { Playable } from './Playable';
 import { SectionHead } from './SectionHead';
-import { Tags } from './Tags';
+import { Stack, Tags } from './Tags';
+import { revealDelay } from '../utils/reveal';
 
 function Highlights({ items, compact = false }: { items: Highlight[]; compact?: boolean }) {
   return (
     <ul className={`highlights ${compact ? 'highlights--compact' : ''}`}>
       {items.map((h, i) => (
-        <li key={h.title} className="spotlight" data-reveal={compact ? undefined : ''} style={{ '--d': i % 4 } as React.CSSProperties}>
+        <li key={h.title} className="spotlight" data-reveal={compact ? undefined : ''} style={revealDelay(i % 4)}>
           <h4>{h.title}</h4>
           <p>{h.text}</p>
         </li>
       ))}
     </ul>
-  );
-}
-
-function Stack({ label, items }: { label: string; items: string[] }) {
-  return (
-    <div className="stack">
-      <p className="stack__label">{label}</p>
-      <Tags items={items} label={label} />
-    </div>
   );
 }
 

@@ -7,7 +7,7 @@ export function Experience() {
   return (
     <section className="section" id="experience">
       <div className="container">
-        <SectionHead index="02" eyebrow={t.experience.eyebrow} title={t.experience.title} />
+        <SectionHead index="03" eyebrow={t.experience.eyebrow} title={t.experience.title} />
         <ol className="timeline">
           {t.experience.jobs.map((j) => (
             <li key={j.company} className="timeline__item spotlight" data-reveal>

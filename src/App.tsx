@@ -4,8 +4,10 @@ import { useSpotlight } from './hooks/useSpotlight';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Work } from './components/Work';
+import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
+import { University } from './components/University';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -22,8 +24,10 @@ export function App() {
       <main>
         <Hero />
         <Work />
+        <Projects />
         <Experience />
         <Skills />
+        <University />
         <About />
         <Contact />
       </main>

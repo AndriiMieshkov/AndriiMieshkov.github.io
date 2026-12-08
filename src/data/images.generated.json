@@ -140,5 +140,103 @@
   "width": 860,
   "height": 1864,
   "placeholder": "data:image/webp;base64,UklGRqIBAABXRUJQVlA4IJYBAABwCACdASoUACsAPu1oq1CppaOiqqgBMB2JbACuT2c1/bb/Zvp/Pd2P+boFU7p0hev8JwtYMlNhPCjBOTpma6rPCYpU79u8TG66mYAAAP5NNFZH7zJ/qgE3df31KRqahBpD/7ryteIT/2SKxJ92JtaqEHsZAZ7mts+qD+y3x0bbrmffoQHq1uCf8Z8BG7bdoihtbD1zrSt0zAP9zsZVlq5Ygpje91DCjHY2AkDsgaHrPa0+pOCdI8AZW0/OzsUJJlxB5kz0It1Ehy8kOzV/BvTQZY4fzrmaHfBKxWcbcHO7sdg8JC8e1litC6Giw8FtJLjOWMxdxhE0qcUO7zXuSB20aWbbK1xU/ua8UPg/D6T3nh8hCuKuspjY6wXmWu0YCJef+Ve33UxzoJ3DhQf6yTDacpGX3h/9GVy3WGijT2voNP4FJYGGNrDlbnkZ9wCWZoROfelHVZM7U/I93nM5t5C/dzysXv7nkQsfiTlSrgzOsID0HCaP1W2RirqvRhtqQfgOfWpKBrWVay2P0XTwBLpHmfolfbQA"
+ },
+ "hrm-measuring": {
+  "widths": [
+   300,
+   600
+  ],
+  "width": 739,
+  "height": 1494,
+  "placeholder": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBACdASoUACgAPu1oqlGppaOiqrgKATAdiWoApxQKGQZjxezsilj6RHQEeTA0xAD+7d5p7sm8Nnf8GB2lTx0Fs2Dxh5H1V6VYem+keb9py7dt8DWZgexN5+QDjm14v/i2S025gNF8HboUB9Ncyo3tgM4WqwLKIY5LOBv0TVjsT8mGj9S33jvdge5x+06W6WrVzFsqOuf7nYx59OVuYCj6Z3sYNnf9ne0L7MXBZM6uMEFhGJY+QOicOh+8A5mwxMA7gAAA"
+ },
+ "hrm-dashboard": {
+  "widths": [
+   300,
+   600
+  ],
+  "width": 739,
+  "height": 1494,
+  "placeholder": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAwBgCdASoUACgAPu1kq06ppSQiMBqoATAdiUAYXwLJ+RzkDt+Oumc/4tbdV+Uh7HJVIpdmIjmz4XFgAP7rMl/7oUik+gFJUmC5WxtuBvPiju/6iMxAY4tpEMqhOPdDdYtlbQJCvpN/ww92BABcV66NUGR73mBZEGfp/pEBvnMEGDVbqDsgvkPH/heSzRGMO1/LS8MRNwOJ3tW6MlSP7zNcOIbtArD5sBcxUJRRRTQfbKa0Tq7ODpetZnPn+o9vf7kqcctYRPKI1lJ92GvVX5WWSWBiD54XyjQsKdt5JQAAAA=="
+ },
+ "hrm-ai": {
+  "widths": [
+   300,
+   600
+  ],
+  "width": 739,
+  "height": 1494,
+  "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBQCdASoUACgAPu1wqlEppqOiqrgKATAdiWIAygAKEwVZi0kQXH8OeXyN3wIrTfPxibx1j++AAP7t3mXJLpBwKQOyjQ4m2ymLvAOE8hRYQt2IIVwQWAAmKtrvECAD0P3nI3AxigeS6nmmPXtmaaldJjCGWOod2OrBDWTNnvMVNv/IzfACh39F/bXNFGyu1GIok+bm8NT7OgEDMSoJy9nDwE/Zb5x5o9W1pEuSgAA="
+ },
+ "hrm-history": {
+  "widths": [
+   300,
+   600
+  ],
+  "width": 960,
+  "height": 1941,
+  "placeholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoUACgAPu1krk8ppSSiKrgMATAdiWcAzNAKLzIPOuSdL1Rsa1jeAAD+7d5p7snTm7BP/Khk1fCtiGbBl4400HcnTI9VGaKCTY+wzEIdGzEOmRrjE0WuzJE+xifk1pDHJ/e5dYWu1juymo8r538zTswVUAAAAA=="
+ },
+ "hrm-auth": {
+  "widths": [
+   300,
+   600
+  ],
+  "width": 739,
+  "height": 1494,
+  "placeholder": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASoUACgAPu1qpU2ppqMiMBqqqTAdiUmAC22zYiFzrJyVhKIDDJPntzd2aP7TUQAA/vBocAUWtj7wjMF4tuoiacRSNQ1QdLQ/1qyTnxCmc8RBNWvd8wV5qaCHxM3BjafU64Y5KOBf09WhcUD8xur6h5uSmcBOAmGIzYYvOZwAYB8YHcY9Sb5LZ6SD/b0cOcMtsiPp4KXhSUJmi7cbcNcRS7TlatGc9Y7A6cDbxx33aAAAAA=="
+ },
+ "hrm-profile": {
+  "widths": [
+   300,
+   600
+  ],
+  "width": 739,
+  "height": 1494,
+  "placeholder": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABQBQCdASoUACgAPulapk2pJKOiMBqtUSAdCWUAADfvHY9tlIMGSZqpQypuV3NaQH0ZLkAA/u3eae7J2XDwP8SAk/tpDFk5iT9hYuN+fnACsdUkPlf4wRDA9ukBIQtr5TjwrCmD8X/P7Bq3ZpjFgbdGE3wpE6blRAr160grUiZHq6zlubZUV9zGtc77Stvdb4GnlfYaeCgx91dKVR+RYt+56+roWpGoN4aelzy/jZo4588wAAA="
+ },
+ "ps-dashboard": {
+  "widths": [
+   640,
+   1100,
+   1289
+  ],
+  "width": 1289,
+  "height": 812,
+  "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JaQAAUp9pYAAA/uwAgCMVtEbqX6c5Bm2Qe9RqFGEcXc5CyMpYAA=="
+ },
+ "ps-hive-mind": {
+  "widths": [
+   612
+  ],
+  "width": 612,
+  "height": 640,
+  "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBQCdASoUABUAPu1qrFEppaQiqAqpMB2JaAC98L/BguJBldpAALjDtVUlyVmJ7gjc0AD+71A1xsMyrLZyONA/47NaFEDLmmBf6T5MX9pNxhRxCqpYkpJpyZD0upYDT5pd2fZhXXVduzJrXmPZO8ZeF0gI8Xd/jNlMSoUyxgsRLbJYjnSIxNRWhefw1fxym9AAAA=="
+ },
+ "ps-stack-tower": {
+  "widths": [
+   640,
+   923
+  ],
+  "width": 923,
+  "height": 778,
+  "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoUABEAPu1gq02ppaQiMBgMATAdiUAYmwIpEX7YemM1DsAdQAD+7MOmRYdQT0PDTjuVj2uTvECMlLecmloEUwzz3uxWGNWituXxCgFYreYKjh1AAAA="
+ },
+ "ps-memory-flip": {
+  "widths": [
+   640,
+   923
+  ],
+  "width": 923,
+  "height": 696,
+  "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JQBidP/y7AGTTnyymCDQ2P8mE7JwA/uowvQtY9gXYumRoT2nOGoHLQHBTEcdw/LaTsmVfklF7KOxuSKuxjQoUZlipGF2QBauRvVpDC9hUNXlnl2PZpS9p3qGytX0NZRLDhQauEDUFhwAA"
+ },
+ "hrm-demo-poster": {
+  "widths": [
+   220
+  ],
+  "width": 220,
+  "height": 392,
+  "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoUACQAPu1mqlCppSOiqrgMATAdiWoAuwGL1k7X/z05K0FXJ9uh3R/9u4H9QAD+6GSBKTJkWq+aarB9OpKl/Os7PwPPLy02AzSO27CNiFnaPyGlF7n8H1R2NnuIECPp9+tF22V4Yd7Ta7Z4Ogr6JvrTo2+A+guxassS2dD1oQhOELsQVsODhrPqCjKoouwCETqhSLL1BpUUqimEunZrJshhNJudihcWxN8SAAAA"
  }
 }

@@ -2,6 +2,7 @@ import { useI18n } from '../i18n';
 import { profile } from '../data/content';
 import { Icon } from './Icon';
 import { Img } from './Img';
+import { revealDelay } from '../utils/reveal';
 
 const MARQUEE = [
   'TypeScript', 'Vue 3', 'React', 'Next.js', 'Node.js', 'Fastify', 'NestJS', 'PostgreSQL',
@@ -25,17 +26,17 @@ export function Hero() {
             </span>
           </p>
 
-          <h1 className="hero__title" data-reveal style={{ '--d': 1 } as React.CSSProperties}>
+          <h1 className="hero__title" data-reveal style={revealDelay(1)}>
             {h.titleA}
             <span className="gradient-text">{h.titleAccent}</span>
             {h.titleB}
           </h1>
 
-          <p className="hero__lead" data-reveal style={{ '--d': 2 } as React.CSSProperties}>
+          <p className="hero__lead" data-reveal style={revealDelay(2)}>
             <strong>Andrii Mieshkov</strong> — {h.lead}
           </p>
 
-          <div className="hero__cta" data-reveal style={{ '--d': 3 } as React.CSSProperties}>
+          <div className="hero__cta" data-reveal style={revealDelay(3)}>
             <a className="btn btn--primary" href="#work">
               {h.ctaWork} <Icon name="arrow" />
             </a>
@@ -52,7 +53,7 @@ export function Hero() {
             </div>
           </div>
 
-          <dl className="facts" data-reveal style={{ '--d': 4 } as React.CSSProperties}>
+          <dl className="facts" data-reveal style={revealDelay(4)}>
             {h.facts.map((f) => (
               <div key={f.label} className="facts__item">
                 <dt>{f.value}</dt>

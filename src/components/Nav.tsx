@@ -4,7 +4,9 @@ import { profile, type Lang } from '../data/content';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { Icon } from './Icon';
 
-const SECTIONS = ['work', 'experience', 'skills', 'about', 'contact'] as const;
+const SECTIONS = ['work', 'projects', 'experience', 'skills', 'university', 'about', 'contact'] as const;
+// The desktop bar skips About to stay on one line; the mobile menu lists every section.
+const DESKTOP_SECTIONS = SECTIONS.filter((id) => id !== 'about');
 
 export function Nav() {
   const { t, lang, setLang } = useI18n();
@@ -56,13 +58,13 @@ export function Nav() {
   return (
     <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="nav__bar container">
-        <a href="#top" className="nav__logo" aria-label="Andrii Mieshkov — home" onClick={() => setOpen(false)}>
+        <a href="#top" className="nav__logo" aria-label={t.a11y.home} onClick={() => setOpen(false)}>
           <span className="nav__mark">AM</span>
           <span className="nav__name">Andrii Mieshkov</span>
         </a>
 
-        <nav className="nav__links" aria-label="Main">
-          {SECTIONS.map((id) => (
+        <nav className="nav__links" aria-label={t.a11y.mainNav}>
+          {DESKTOP_SECTIONS.map((id) => (
             <a key={id} href={`#${id}`} className={active === id ? 'is-active' : ''} onClick={() => setOpen(false)}>
               {t.nav[id]}
             </a>
@@ -96,7 +98,7 @@ export function Nav() {
       <div className="nav__progress" ref={progressRef} aria-hidden="true" />
 
       <div id="mobile-menu" className="mobile-menu" hidden={!open}>
-        <nav aria-label="Mobile">
+        <nav aria-label={t.a11y.mobileNav}>
           {SECTIONS.map((id, i) => (
             <a key={id} href={`#${id}`} style={{ '--i': i } as React.CSSProperties} onClick={(e) => goTo(e, id)}>
               <span className="mono">0{i + 1}</span>

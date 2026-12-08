@@ -1,7 +1,6 @@
 export type Lang = 'en' | 'pl';
 
 export const profile = {
-  name: 'Andrii Mieshkov',
   email: 'andrii.mieshkov@gmail.com',
   github: 'https://github.com/AndriiMieshkov',
   githubLabel: 'github.com/AndriiMieshkov',
@@ -12,8 +11,35 @@ export const profile = {
 } as const;
 
 export interface Shot {
-  id: string; // key in images.generated.json
+  id: string; // key in images.generated.json (for a video: its poster)
   caption: string;
+  video?: string; // path under public/, played instead of the image
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+  note?: string;
+}
+
+export interface Project {
+  id: string;
+  tab: string;
+  tag: string;
+  title: string;
+  meta: string;
+  summary: string;
+  highlights: Highlight[];
+  stack: string[];
+  shotKind: 'phone' | 'wide';
+  shots: Shot[];
+  links?: ProjectLink[];
+}
+
+export interface StudyProject {
+  title: string;
+  year: string;
+  tech: string;
 }
 
 export interface Highlight {
@@ -39,7 +65,7 @@ export interface SkillGroup {
 export type InterestIcon = 'gamepad' | 'paw';
 
 export interface Content {
-  nav: { work: string; experience: string; skills: string; about: string; contact: string; cv: string; menu: string };
+  nav: { work: string; projects: string; experience: string; skills: string; university: string; about: string; contact: string; cv: string; menu: string };
   hero: {
     location: string;
     status: string;
@@ -52,6 +78,17 @@ export interface Content {
     facts: { value: string; label: string }[];
   };
   work: { eyebrow: string; title: string; lead: string };
+  projects: { eyebrow: string; title: string; lead: string; prev: string; next: string; stackLabel: string; items: Project[] };
+  university: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    areasTitle: string;
+    areas: { title: string; items: string[] }[];
+    projectsTitle: string;
+    projects: StudyProject[];
+    degrees: { degree: string; school: string; period: string }[];
+  };
   vien: {
     tag: string;
     title: string;
@@ -89,12 +126,7 @@ export interface Content {
   };
   experience: { eyebrow: string; title: string; jobs: Job[] };
   skills: { eyebrow: string; title: string; intro: string; groups: SkillGroup[] };
-  education: {
-    eyebrow: string;
-    items: { degree: string; school: string; period: string }[];
-    languagesTitle: string;
-    languages: { name: string; level: string; value: number }[];
-  };
+  languages: { title: string; items: { name: string; level: string; value: number }[] };
   about: {
     eyebrow: string;
     title: string;
@@ -111,7 +143,22 @@ export interface Content {
     location: string;
   };
   footer: { built: string; source: string };
-  a11y: { close: string; prev: string; next: string; lang: string; skip: string };
+  a11y: {
+    close: string;
+    prev: string;
+    next: string;
+    lang: string;
+    skip: string;
+    home: string;
+    mainNav: string;
+    mobileNav: string;
+    screenshots: string;
+    carousel: string;
+    slide: string;
+    gamePoster: string;
+    gameFrame: string;
+    video: string;
+  };
 }
 
 // Stack of the VIEN cabinet shown in the screenshots (from its package.json files).
@@ -120,12 +167,24 @@ const vienStack = [
   'Node.js', 'Fastify', 'PostgreSQL', 'Redis', 'JWT', 'S3-compatible storage',
 ];
 // Used on other VIEN projects that are not shown on this page.
-const vienOtherStack = ['Next.js', 'React', 'Gemini API'];
+const vienOtherStack = ['Next.js', 'React', 'WordPress', 'Gemini API'];
+
+const thesisStack = ['Vue.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Firebase Auth', 'OpenAI API', 'WebRTC', 'Canvas API', 'JWT', 'bcrypt'];
+const playStatsStack = [
+  'Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'React', 'TypeScript', 'Recharts',
+  'JUnit 5', 'Testcontainers', 'Vitest', 'Docker', 'GitHub Actions',
+];
+const playStatsLinks = (games: string, dashboard: string, api: string, apiNote: string): ProjectLink[] => [
+  { label: games, href: 'https://playstats-games-one.vercel.app' },
+  { label: dashboard, href: 'https://playstats-dashboard.vercel.app' },
+  { label: api, href: 'https://playstats-api.onrender.com/swagger-ui.html', note: apiNote },
+  { label: 'GitHub', href: 'https://github.com/AndriiMieshkov/PlayStats' },
+];
 const duelStack = ['JavaScript ES6+', 'PixiJS', 'WebGL / Canvas', 'OOP', 'Webpack', 'Babel', 'Tween.js', 'Spine', 'Howler.js'];
 
 export const content: Record<Lang, Content> = {
   en: {
-    nav: { work: 'Work', experience: 'Experience', skills: 'Skills', about: 'About', contact: 'Contact', cv: 'Download CV', menu: 'Menu' },
+    nav: { work: 'Work', projects: 'Projects', experience: 'Experience', skills: 'Skills', university: 'University', about: 'About', contact: 'Contact', cv: 'Download CV', menu: 'Menu' },
     hero: {
       location: 'Kraków, Poland',
       status: 'Open to new opportunities',
@@ -147,6 +206,121 @@ export const content: Record<Lang, Content> = {
       eyebrow: 'Selected work',
       title: 'Examples of what I build',
       lead: 'One project from each company: a secure, data-heavy client cabinet and a mobile game that has to fit inside an ad.',
+    },
+    projects: {
+      eyebrow: 'Non-commercial projects',
+      title: 'Built on my own',
+      lead: 'My bachelor’s thesis and a pet project — each one built end to end, from requirements to deployment.',
+      prev: 'Previous project',
+      next: 'Next project',
+      stackLabel: 'Stack',
+      items: [
+        {
+          id: 'thesis',
+          tab: 'Bachelor’s thesis',
+          tag: 'Bachelor’s thesis · 2025',
+          title: 'Heart Rate Monitor — Pulse',
+          meta: 'Kyiv Polytechnic · diploma project',
+          summary:
+            'A web app that measures your pulse with the phone camera, tracks heart rate, HRV and stress over time, and gives personalised recommendations from AI.',
+          highlights: [
+            {
+              title: 'Pulse from the camera',
+              text: 'Photoplethysmography in the browser: WebRTC opens the rear camera with the flash on, each frame’s colour is band-pass filtered (Butterworth) and peak detection turns it into BPM and HRV.',
+            },
+            { title: 'AI recommendations', text: 'Each measurement goes to the OpenAI API, which explains the result and gives personal health advice.' },
+            { title: 'Full-stack app', text: 'Vue.js frontend, NestJS REST API, PostgreSQL; sign-in with Google or Apple via Firebase, JWT and bcrypt.' },
+            {
+              title: 'Engineered end to end',
+              text: 'Requirements and UML use cases, architecture, database design, security analysis, test plan, deployment and a user manual.',
+            },
+          ],
+          stack: thesisStack,
+          shotKind: 'phone',
+          shots: [
+            { id: 'hrm-demo-poster', caption: 'Demo: measuring, AI analysis and history', video: './video/hrm-demo.mp4' },
+            { id: 'hrm-measuring', caption: 'Measuring the pulse with the camera' },
+            { id: 'hrm-dashboard', caption: 'Dashboard — pulse, HRV, stress and energy' },
+            { id: 'hrm-ai', caption: 'AI analysis of the result' },
+            { id: 'hrm-history', caption: 'Measurement history' },
+            { id: 'hrm-auth', caption: 'Sign-up with Google or Apple' },
+            { id: 'hrm-profile', caption: 'Personal data for better advice' },
+          ],
+        },
+        {
+          id: 'playstats',
+          tab: 'PlayStats',
+          tag: 'Pet project · 2026',
+          title: 'PlayStats — games with analytics',
+          meta: 'Personal project · live demo',
+          summary:
+            'A mini-game platform with leaderboards and analytics. Players play pixel-art HTML5 games, scores and gameplay events go to a Spring Boot API, and a React dashboard shows plays, completion rate and the drop-off funnel.',
+          highlights: [
+            { title: 'Java backend', text: 'Java 21, Spring Boot 4, Spring Security with JWT, PostgreSQL with Flyway migrations, OpenAPI docs.' },
+            { title: 'Fair scores', text: 'Server-side validation, anti-cheat play sessions, rate limits and a request guard; global and weekly leaderboards.' },
+            { title: 'Analytics dashboard', text: 'React 19, TypeScript and Recharts: plays per day, completion rate, drop-off funnel, top players.' },
+            {
+              title: 'Games & algorithms',
+              text: 'Three vanilla-JS canvas games with Aseprite pixel art and synthesised 8-bit sound. In Hive Mind you compete with a hive driven by the Bees Algorithm.',
+            },
+            {
+              title: 'Tested & deployed',
+              text: 'JUnit 5, Testcontainers, Vitest, an 80% coverage gate and GitHub Actions CI; Docker on Render, Neon Postgres, Vercel.',
+            },
+          ],
+          stack: playStatsStack,
+          shotKind: 'wide',
+          shots: [
+            { id: 'ps-dashboard', caption: 'Analytics dashboard' },
+            { id: 'ps-hive-mind', caption: 'Hive Mind — against the Bees Algorithm' },
+            { id: 'ps-stack-tower', caption: 'Stack Tower' },
+            { id: 'ps-memory-flip', caption: 'Memory Flip' },
+          ],
+          links: playStatsLinks('Play the games', 'Dashboard', 'API docs', 'Free server: the first request can take up to a minute'),
+        },
+      ],
+    },
+    university: {
+      eyebrow: 'University',
+      title: 'What I learned at university',
+      lead: 'Six years of Software Engineering at Kyiv Polytechnic: from algorithms in C++ and digital logic to parallel computing in Java, full-stack web apps, application security and deep learning.',
+      areasTitle: 'Knowledge by area',
+      areas: [
+        { title: 'Programming & algorithms', items: ['C / C++ (Qt)', 'Python', 'Data structures', 'Search & genetic algorithms', 'NP-hard problems'] },
+        { title: 'Software engineering', items: ['Requirements & UML', 'Architecture', 'Testing & QA', 'Documentation', 'COCOMO estimation'] },
+        { title: 'Web development', items: ['React', 'Angular · RxJS', 'Node.js · Express', 'FastAPI', 'JWT', 'Docker · Nginx'] },
+        { title: 'Databases & data engineering', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite', 'Apache Kafka', 'Apache Airflow'] },
+        { title: 'Data science & ML', items: ['pandas · NumPy', 'scikit-learn', 'XGBoost', 'statsmodels', 'Jupyter'] },
+        { title: 'Neural networks & vision', items: ['PyTorch', 'TensorFlow · Keras', 'YOLO', 'MiDaS', 'CUDA', 'Reinforcement learning'] },
+        { title: 'Parallel & systems', items: ['Java threads · Fork/Join', 'MPI', 'Node.js worker threads', 'Linux · Bash', 'C sockets', 'x86 Assembly'] },
+        { title: 'Security & networks', items: ['OAuth2 · Auth0', 'AES · RSA · SHA-256', 'Cisco · Juniper', 'SDN · OpenFlow', 'AWS · Azure'] },
+        { title: 'Graphics, AR & robotics', items: ['WebGL · GLSL', 'Three.js', 'OpenGL', 'Unity · ARKit · ARCore', 'Webots'] },
+      ],
+      projectsTitle: 'Key course projects',
+      projects: [
+        { title: 'Bachelor’s thesis: heart-rate monitoring web app with AI recommendations', year: '2025', tech: 'Vue.js · NestJS · PostgreSQL · OpenAI API' },
+        { title: 'Neural Networks: automatic landmark detection in craniofacial syndromes', year: '2026', tech: 'Python · PyTorch · timm · CUDA' },
+        { title: 'Nature-inspired robotics: autonomous indoor drone exploration (Crazyflie)', year: '2026', tech: 'Webots · Python · YOLO · MiDaS' },
+        { title: 'Stream processing: data pipelines with producers and consumers', year: '2026', tech: 'Apache Kafka · Apache Airflow · Python' },
+        { title: 'Systems modeling: hospital admissions as a queueing network', year: '2024', tech: 'Java' },
+        { title: 'Parallel computing: parallel Floyd–Warshall algorithm', year: '2024', tech: 'Node.js · worker threads' },
+        { title: 'Software engineering: “Intelligent online store” with full documentation', year: '2023', tech: 'React · Node.js · Firebase' },
+        { title: 'Data analysis: end-to-end analysis of a dataset', year: '2023', tech: 'Python · pandas · scikit-learn' },
+        { title: 'Databases: database for a real-estate agency', year: '2022', tech: 'MySQL · SQL' },
+        { title: 'Programming fundamentals: desktop GUI application', year: '2022', tech: 'C++ · Qt' },
+      ],
+      degrees: [
+        {
+          degree: 'Master’s Degree, Software Engineering',
+          school: 'Igor Sikorsky Kyiv Polytechnic Institute (FICE)',
+          period: 'Expected Dec 2026',
+        },
+        {
+          degree: 'Bachelor’s Degree, Software Engineering',
+          school: 'Igor Sikorsky Kyiv Polytechnic Institute (FICE)',
+          period: 'Jun 2025',
+        },
+      ],
     },
     vien: {
       tag: 'Full-stack web app',
@@ -181,6 +355,7 @@ export const content: Record<Lang, Content> = {
           { title: 'Client websites', text: 'Websites built with Next.js and React.' },
           { title: 'AI-powered features', text: 'Integrations with the Gemini API.' },
           { title: 'Admin panel', text: 'Staff tool to manage users, analysis data, content and access roles.' },
+          { title: 'WordPress sites', text: 'Maintained and developed client websites on WordPress.' },
         ],
         stack: vienOtherStack,
       },
@@ -270,9 +445,10 @@ export const content: Record<Lang, Content> = {
           role: 'Junior Software Engineer',
           company: 'VIEN | Vitality & Energy',
           period: 'Sep 2025 – May 2026',
-          stack: ['Vue 3', 'Next.js', 'React', 'Node.js', 'PostgreSQL', 'Gemini API'],
+          stack: ['Vue 3', 'Next.js', 'React', 'Node.js', 'PostgreSQL', 'WordPress', 'Gemini API'],
           bullets: [
             'Built websites and web applications for clients across the full cycle — requirements, development, testing and release.',
+            'Maintained and developed client websites on WordPress.',
             'Designed backend logic, APIs and databases for authentication, user data and content management.',
             'Built client dashboards where users securely view analysis results, track changes over time and access their data in one place.',
             'Implemented charts and structured result views so clients understand their health metrics without specialist help.',
@@ -289,16 +465,16 @@ export const content: Record<Lang, Content> = {
       intro:
         'I’m a software engineer first: I start from the problem, pick the right tool and learn new languages and technologies quickly — the engineering methods carry over to any stack. Besides commercial work I build experience through freelance, university and personal projects.',
       groups: [
-        { title: 'Frontend', items: ['TypeScript', 'JavaScript (ES6+)', 'Vue 3', 'React', 'Next.js', 'Pinia', 'HTML5', 'CSS3', 'Vite'], wide: true },
+        { title: 'Frontend', items: ['TypeScript', 'JavaScript (ES6+)', 'Vue 3', 'React', 'Next.js', 'Pinia', 'HTML5', 'CSS3', 'Vite', 'WordPress'], wide: true },
         { title: 'Backend', items: ['Node.js', 'NestJS', 'Fastify', 'Express.js', 'GraphQL (Apollo)', 'REST APIs'] },
         { title: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'S3 object storage'] },
         { title: 'Games & graphics', items: ['PixiJS', 'Three.js', 'WebGL', 'HTML5 games', 'Playable ads', 'Tween.js', 'Spine'] },
         { title: 'AI', items: ['Gemini API', 'Claude Code', 'Codex'] },
-        { title: 'Testing & debugging', items: ['Debugging', 'Testing my own code', 'Unit tests', 'QA rounds'] },
+        { title: 'Testing & debugging', items: ['Debugging', 'Unit tests', 'JUnit 5', 'Testcontainers', 'Vitest', 'QA rounds'] },
         {
           title: 'Also used (non-commercial)',
-          items: ['Python — data analysis', 'Java — backend', 'C# — game development'],
-          note: 'Freelance, university and personal projects.',
+          items: ['Java — Spring Boot', 'Python — data analysis & ML', 'C# — Unity', 'C / C++', 'Angular · RxJS', 'Docker'],
+          note: 'Freelance, university and personal projects — see Projects and University.',
           wide: true,
         },
         {
@@ -308,22 +484,9 @@ export const content: Record<Lang, Content> = {
         },
       ],
     },
-    education: {
-      eyebrow: 'Education',
+    languages: {
+      title: 'Languages',
       items: [
-        {
-          degree: 'Master’s Degree, Software Engineering',
-          school: 'Igor Sikorsky Kyiv Polytechnic Institute (FICE)',
-          period: 'Expected Dec 2026',
-        },
-        {
-          degree: 'Bachelor’s Degree, Software Engineering',
-          school: 'Igor Sikorsky Kyiv Polytechnic Institute (FICE)',
-          period: 'Jun 2025',
-        },
-      ],
-      languagesTitle: 'Languages',
-      languages: [
         { name: 'English', level: 'C1 · Advanced', value: 5 },
         { name: 'Polish', level: 'B2 · Upper-intermediate', value: 4 },
       ],
@@ -357,11 +520,26 @@ export const content: Record<Lang, Content> = {
       location: 'Kraków, Poland',
     },
     footer: { built: 'Designed & built by Andrii Mieshkov with React, TypeScript and Vite.', source: 'GitHub' },
-    a11y: { close: 'Close', prev: 'Previous screenshot', next: 'Next screenshot', lang: 'Language', skip: 'Skip to content' },
+    a11y: {
+      close: 'Close',
+      prev: 'Previous screenshot',
+      next: 'Next screenshot',
+      lang: 'Language',
+      skip: 'Skip to content',
+      home: 'Andrii Mieshkov — home',
+      mainNav: 'Main',
+      mobileNav: 'Mobile',
+      screenshots: 'Screenshots',
+      carousel: 'carousel',
+      slide: 'slide',
+      gamePoster: 'Card Duel gameplay',
+      gameFrame: 'Card Duel — playable ad',
+      video: 'Video',
+    },
   },
 
   pl: {
-    nav: { work: 'Projekty', experience: 'Doświadczenie', skills: 'Umiejętności', about: 'O mnie', contact: 'Kontakt', cv: 'Pobierz CV', menu: 'Menu' },
+    nav: { work: 'Praca', projects: 'Projekty', experience: 'Doświadczenie', skills: 'Umiejętności', university: 'Studia', about: 'O mnie', contact: 'Kontakt', cv: 'Pobierz CV', menu: 'Menu' },
     hero: {
       location: 'Kraków',
       status: 'Otwarty na nowe oferty',
@@ -383,6 +561,121 @@ export const content: Record<Lang, Content> = {
       eyebrow: 'Wybrane projekty',
       title: 'Przykłady mojej pracy',
       lead: 'Po jednym projekcie z każdej firmy: bezpieczny panel klienta z dużą ilością danych oraz mobilna gra, która musi zmieścić się w reklamie.',
+    },
+    projects: {
+      eyebrow: 'Projekty niekomercyjne',
+      title: 'Zbudowane samodzielnie',
+      lead: 'Moja praca inżynierska i projekt własny — każdy zbudowany od A do Z, od wymagań po wdrożenie.',
+      prev: 'Poprzedni projekt',
+      next: 'Następny projekt',
+      stackLabel: 'Stack',
+      items: [
+        {
+          id: 'thesis',
+          tab: 'Praca dyplomowa',
+          tag: 'Praca dyplomowa (licencjat) · 2025',
+          title: 'Heart Rate Monitor — Pulse',
+          meta: 'Politechnika Kijowska · projekt dyplomowy',
+          summary:
+            'Aplikacja webowa, która mierzy puls kamerą telefonu, śledzi tętno, HRV i stres w czasie oraz daje spersonalizowane rekomendacje od AI.',
+          highlights: [
+            {
+              title: 'Puls z kamery',
+              text: 'Fotopletyzmografia w przeglądarce: WebRTC włącza tylną kamerę z lampą, kolor każdej klatki przechodzi przez filtr pasmowy (Butterworth), a detekcja szczytów zamienia go na BPM i HRV.',
+            },
+            { title: 'Rekomendacje AI', text: 'Każdy pomiar trafia do OpenAI API, które wyjaśnia wynik i daje osobiste porady zdrowotne.' },
+            { title: 'Aplikacja full-stack', text: 'Frontend w Vue.js, REST API w NestJS, PostgreSQL; logowanie przez Google lub Apple (Firebase), JWT i bcrypt.' },
+            {
+              title: 'Inżynieria od A do Z',
+              text: 'Wymagania i przypadki użycia UML, architektura, projekt bazy danych, analiza bezpieczeństwa, plan testów, wdrożenie i instrukcja użytkownika.',
+            },
+          ],
+          stack: thesisStack,
+          shotKind: 'phone',
+          shots: [
+            { id: 'hrm-demo-poster', caption: 'Demo: pomiar, analiza AI i historia', video: './video/hrm-demo.mp4' },
+            { id: 'hrm-measuring', caption: 'Pomiar pulsu kamerą' },
+            { id: 'hrm-dashboard', caption: 'Dashboard — puls, HRV, stres i energia' },
+            { id: 'hrm-ai', caption: 'Analiza wyniku przez AI' },
+            { id: 'hrm-history', caption: 'Historia pomiarów' },
+            { id: 'hrm-auth', caption: 'Rejestracja przez Google lub Apple' },
+            { id: 'hrm-profile', caption: 'Dane osobowe dla lepszych porad' },
+          ],
+        },
+        {
+          id: 'playstats',
+          tab: 'PlayStats',
+          tag: 'Projekt własny · 2026',
+          title: 'PlayStats — gry z analityką',
+          meta: 'Projekt własny · demo online',
+          summary:
+            'Platforma minigier z rankingami i analityką. Gracze grają w pikselowe gry HTML5, wyniki i zdarzenia trafiają do API w Spring Boot, a dashboard w React pokazuje rozgrywki, odsetek ukończeń i lejek porzuceń.',
+          highlights: [
+            { title: 'Backend w Javie', text: 'Java 21, Spring Boot 4, Spring Security z JWT, PostgreSQL z migracjami Flyway, dokumentacja OpenAPI.' },
+            { title: 'Uczciwe wyniki', text: 'Walidacja po stronie serwera, sesje gry przeciw oszustwom, limity zapytań i request guard; rankingi globalne i tygodniowe.' },
+            { title: 'Dashboard analityczny', text: 'React 19, TypeScript i Recharts: rozgrywki dziennie, odsetek ukończeń, lejek porzuceń, najlepsi gracze.' },
+            {
+              title: 'Gry i algorytmy',
+              text: 'Trzy gry na canvasie w czystym JS z pixel artem z Aseprite i syntezowanym dźwiękiem 8-bit. W Hive Mind rywalizujesz z ulem sterowanym przez Bees Algorithm.',
+            },
+            {
+              title: 'Testy i wdrożenie',
+              text: 'JUnit 5, Testcontainers, Vitest, próg pokrycia 80% i CI w GitHub Actions; Docker na Render, Neon Postgres, Vercel.',
+            },
+          ],
+          stack: playStatsStack,
+          shotKind: 'wide',
+          shots: [
+            { id: 'ps-dashboard', caption: 'Dashboard analityczny' },
+            { id: 'ps-hive-mind', caption: 'Hive Mind — przeciw Bees Algorithm' },
+            { id: 'ps-stack-tower', caption: 'Stack Tower' },
+            { id: 'ps-memory-flip', caption: 'Memory Flip' },
+          ],
+          links: playStatsLinks('Zagraj w gry', 'Dashboard', 'Dokumentacja API', 'Darmowy serwer: pierwsze zapytanie może potrwać do minuty'),
+        },
+      ],
+    },
+    university: {
+      eyebrow: 'Studia',
+      title: 'Czego nauczyłem się na studiach',
+      lead: 'Sześć lat inżynierii oprogramowania na Politechnice Kijowskiej: od algorytmów w C++ i logiki cyfrowej po obliczenia równoległe w Javie, aplikacje full-stack, bezpieczeństwo aplikacji i deep learning.',
+      areasTitle: 'Wiedza według obszarów',
+      areas: [
+        { title: 'Programowanie i algorytmy', items: ['C / C++ (Qt)', 'Python', 'Struktury danych', 'Algorytmy przeszukiwania i genetyczne', 'Problemy NP-trudne'] },
+        { title: 'Inżynieria oprogramowania', items: ['Wymagania i UML', 'Architektura', 'Testowanie i QA', 'Dokumentacja', 'Szacowanie COCOMO'] },
+        { title: 'Web development', items: ['React', 'Angular · RxJS', 'Node.js · Express', 'FastAPI', 'JWT', 'Docker · Nginx'] },
+        { title: 'Bazy danych i data engineering', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite', 'Apache Kafka', 'Apache Airflow'] },
+        { title: 'Data science i ML', items: ['pandas · NumPy', 'scikit-learn', 'XGBoost', 'statsmodels', 'Jupyter'] },
+        { title: 'Sieci neuronowe i wizja', items: ['PyTorch', 'TensorFlow · Keras', 'YOLO', 'MiDaS', 'CUDA', 'Uczenie ze wzmocnieniem'] },
+        { title: 'Równoległość i systemy', items: ['Wątki w Javie · Fork/Join', 'MPI', 'Worker threads w Node.js', 'Linux · Bash', 'Gniazda w C', 'Asembler x86'] },
+        { title: 'Bezpieczeństwo i sieci', items: ['OAuth2 · Auth0', 'AES · RSA · SHA-256', 'Cisco · Juniper', 'SDN · OpenFlow', 'AWS · Azure'] },
+        { title: 'Grafika, AR i robotyka', items: ['WebGL · GLSL', 'Three.js', 'OpenGL', 'Unity · ARKit · ARCore', 'Webots'] },
+      ],
+      projectsTitle: 'Najważniejsze projekty na studiach',
+      projects: [
+        { title: 'Praca dyplomowa: aplikacja do monitorowania tętna z rekomendacjami AI', year: '2025', tech: 'Vue.js · NestJS · PostgreSQL · OpenAI API' },
+        { title: 'Sieci neuronowe: automatyczne wykrywanie punktów charakterystycznych w zespołach czaszkowo-twarzowych', year: '2026', tech: 'Python · PyTorch · timm · CUDA' },
+        { title: 'Robotyka inspirowana naturą: autonomiczna eksploracja pomieszczeń dronem (Crazyflie)', year: '2026', tech: 'Webots · Python · YOLO · MiDaS' },
+        { title: 'Przetwarzanie strumieniowe: potoki danych z producentami i konsumentami', year: '2026', tech: 'Apache Kafka · Apache Airflow · Python' },
+        { title: 'Modelowanie systemów: izba przyjęć szpitala jako sieć kolejkowa', year: '2024', tech: 'Java' },
+        { title: 'Obliczenia równoległe: równoległy algorytm Floyda–Warshalla', year: '2024', tech: 'Node.js · worker threads' },
+        { title: 'Inżynieria oprogramowania: „Inteligentny sklep internetowy” z pełną dokumentacją', year: '2023', tech: 'React · Node.js · Firebase' },
+        { title: 'Analiza danych: kompleksowa analiza zbioru danych', year: '2023', tech: 'Python · pandas · scikit-learn' },
+        { title: 'Bazy danych: baza dla agencji nieruchomości', year: '2022', tech: 'MySQL · SQL' },
+        { title: 'Podstawy programowania: aplikacja desktopowa z GUI', year: '2022', tech: 'C++ · Qt' },
+      ],
+      degrees: [
+        {
+          degree: 'Studia magisterskie, Inżynieria oprogramowania',
+          school: 'Politechnika Kijowska im. Igora Sikorskiego (FICE)',
+          period: 'Ukończenie: gru 2026',
+        },
+        {
+          degree: 'Studia licencjackie, Inżynieria oprogramowania',
+          school: 'Politechnika Kijowska im. Igora Sikorskiego (FICE)',
+          period: 'cze 2025',
+        },
+      ],
     },
     vien: {
       tag: 'Aplikacja full-stack',
@@ -417,6 +710,7 @@ export const content: Record<Lang, Content> = {
           { title: 'Strony dla klientów', text: 'Strony zbudowane w Next.js i React.' },
           { title: 'Funkcje oparte na AI', text: 'Integracje z Gemini API.' },
           { title: 'Panel administracyjny', text: 'Narzędzie dla zespołu do zarządzania użytkownikami, wynikami, treściami i rolami dostępu.' },
+          { title: 'Strony na WordPressie', text: 'Utrzymanie i rozwój stron klientów na WordPressie.' },
         ],
         stack: vienOtherStack,
       },
@@ -506,9 +800,10 @@ export const content: Record<Lang, Content> = {
           role: 'Junior Software Engineer',
           company: 'VIEN | Vitality & Energy',
           period: 'wrz 2025 – maj 2026',
-          stack: ['Vue 3', 'Next.js', 'React', 'Node.js', 'PostgreSQL', 'Gemini API'],
+          stack: ['Vue 3', 'Next.js', 'React', 'Node.js', 'PostgreSQL', 'WordPress', 'Gemini API'],
           bullets: [
             'Strony i aplikacje webowe dla klientów w pełnym cyklu — od wymagań, przez development i testy, po wdrożenie.',
+            'Utrzymanie i rozwój stron klientów na WordPressie.',
             'Projektowanie logiki backendu, API i baz danych dla uwierzytelniania, danych użytkowników i zarządzania treścią.',
             'Panele klienta, w których użytkownicy bezpiecznie przeglądają wyniki, śledzą zmiany w czasie i mają dostęp do swoich danych w jednym miejscu.',
             'Wykresy i ustrukturyzowane widoki wyników, dzięki którym klienci rozumieją swoje parametry bez pomocy specjalisty.',
@@ -525,16 +820,16 @@ export const content: Record<Lang, Content> = {
       intro:
         'Jestem przede wszystkim inżynierem oprogramowania: zaczynam od problemu, dobieram właściwe narzędzie i szybko uczę się nowych języków i technologii — metody inżynierskie sprawdzają się w każdym stacku. Poza pracą komercyjną zdobywam doświadczenie w projektach freelance, na studiach i we własnych projektach.',
       groups: [
-        { title: 'Frontend', items: ['TypeScript', 'JavaScript (ES6+)', 'Vue 3', 'React', 'Next.js', 'Pinia', 'HTML5', 'CSS3', 'Vite'], wide: true },
+        { title: 'Frontend', items: ['TypeScript', 'JavaScript (ES6+)', 'Vue 3', 'React', 'Next.js', 'Pinia', 'HTML5', 'CSS3', 'Vite', 'WordPress'], wide: true },
         { title: 'Backend', items: ['Node.js', 'NestJS', 'Fastify', 'Express.js', 'GraphQL (Apollo)', 'REST API'] },
         { title: 'Dane', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Magazyn obiektów S3'] },
         { title: 'Gry i grafika', items: ['PixiJS', 'Three.js', 'WebGL', 'Gry HTML5', 'Playable ads', 'Tween.js', 'Spine'] },
         { title: 'AI', items: ['Gemini API', 'Claude Code', 'Codex'] },
-        { title: 'Testowanie i debugowanie', items: ['Debugowanie', 'Testowanie własnego kodu', 'Testy jednostkowe', 'Rundy QA'] },
+        { title: 'Testowanie i debugowanie', items: ['Debugowanie', 'Testy jednostkowe', 'JUnit 5', 'Testcontainers', 'Vitest', 'Rundy QA'] },
         {
           title: 'Używane także (niekomercyjnie)',
-          items: ['Python — analiza danych', 'Java — backend', 'C# — tworzenie gier'],
-          note: 'Projekty freelance, studia i projekty własne.',
+          items: ['Java — Spring Boot', 'Python — analiza danych i ML', 'C# — Unity', 'C / C++', 'Angular · RxJS', 'Docker'],
+          note: 'Projekty freelance, studia i projekty własne — zobacz Projekty i Studia.',
           wide: true,
         },
         {
@@ -544,22 +839,9 @@ export const content: Record<Lang, Content> = {
         },
       ],
     },
-    education: {
-      eyebrow: 'Wykształcenie',
+    languages: {
+      title: 'Języki',
       items: [
-        {
-          degree: 'Studia magisterskie, Inżynieria oprogramowania',
-          school: 'Politechnika Kijowska im. Igora Sikorskiego (FICE)',
-          period: 'Ukończenie: gru 2026',
-        },
-        {
-          degree: 'Studia licencjackie, Inżynieria oprogramowania',
-          school: 'Politechnika Kijowska im. Igora Sikorskiego (FICE)',
-          period: 'cze 2025',
-        },
-      ],
-      languagesTitle: 'Języki',
-      languages: [
         { name: 'Angielski', level: 'C1 · Zaawansowany', value: 5 },
         { name: 'Polski', level: 'B2 · Średnio zaawansowany', value: 4 },
       ],
@@ -593,6 +875,21 @@ export const content: Record<Lang, Content> = {
       location: 'Kraków, Polska',
     },
     footer: { built: 'Zaprojektowane i zbudowane przez Andrii Mieshkov w React, TypeScript i Vite.', source: 'GitHub' },
-    a11y: { close: 'Zamknij', prev: 'Poprzedni zrzut', next: 'Następny zrzut', lang: 'Język', skip: 'Przejdź do treści' },
+    a11y: {
+      close: 'Zamknij',
+      prev: 'Poprzedni zrzut',
+      next: 'Następny zrzut',
+      lang: 'Język',
+      skip: 'Przejdź do treści',
+      home: 'Andrii Mieshkov — strona główna',
+      mainNav: 'Główna',
+      mobileNav: 'Mobilna',
+      screenshots: 'Zrzuty ekranu',
+      carousel: 'karuzela',
+      slide: 'slajd',
+      gamePoster: 'Rozgrywka Card Duel',
+      gameFrame: 'Card Duel — grywalna reklama',
+      video: 'Wideo',
+    },
   },
 };
