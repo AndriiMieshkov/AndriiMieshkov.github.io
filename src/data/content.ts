@@ -171,8 +171,8 @@ const vienOtherStack = ['Next.js', 'React', 'WordPress', 'Gemini API'];
 
 const thesisStack = ['Vue.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Firebase Auth', 'OpenAI API', 'WebRTC', 'Canvas API', 'JWT', 'bcrypt'];
 const playStatsStack = [
-  'Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'React', 'TypeScript', 'Recharts',
-  'JUnit 5', 'Testcontainers', 'Vitest', 'Docker', 'GitHub Actions',
+  'Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'Server-Sent Events', 'React', 'TypeScript',
+  'Recharts', 'Micrometer · Prometheus', 'JUnit 5', 'Testcontainers', 'Vitest', 'Docker', 'GitHub Actions',
 ];
 const playStatsLinks = (games: string, dashboard: string, api: string, apiNote: string): ProjectLink[] => [
   { label: games, href: 'https://playstats-games-one.vercel.app' },
@@ -254,11 +254,25 @@ export const content: Record<Lang, Content> = {
           title: 'PlayStats — games with analytics',
           meta: 'Personal project · live demo',
           summary:
-            'A mini-game platform with leaderboards and analytics. Players play pixel-art HTML5 games, scores and gameplay events go to a Spring Boot API, and a React dashboard shows plays, completion rate and the drop-off funnel.',
+            'A mini-game platform with leaderboards, live analytics and an admin panel. Players play pixel-art HTML5 games, scores and gameplay events go to a Spring Boot API, and a React dashboard updates the moment someone plays.',
           highlights: [
-            { title: 'Java backend', text: 'Java 21, Spring Boot 4, Spring Security with JWT, PostgreSQL with Flyway migrations, OpenAPI docs.' },
-            { title: 'Fair scores', text: 'Server-side validation, anti-cheat play sessions, rate limits and a request guard; global and weekly leaderboards.' },
-            { title: 'Analytics dashboard', text: 'React 19, TypeScript and Recharts: plays per day, completion rate, drop-off funnel, top players.' },
+            {
+              title: 'Java backend',
+              text: 'Java 21, Spring Boot 4, Spring Security with JWT and player / admin roles, PostgreSQL with Flyway; JPA for CRUD and plain SQL (JdbcClient) for reporting; OpenAPI docs.',
+            },
+            {
+              title: 'Fair scores',
+              text: 'The server measures play time itself and checks max score, minimum duration and points per second; anti-cheat sessions, rate limits, global and weekly leaderboards.',
+            },
+            { title: 'Live updates', text: 'Server-Sent Events push new scores and stats to leaderboards and the dashboard right after the database commit.' },
+            {
+              title: 'Dashboard & admin panel',
+              text: 'React 19, TypeScript and Recharts: plays per day, completion rate, drop-off funnel, live activity feed. The admin-only panel shows server counters and flags suspiciously fast scores; removing one takes two clicks and writes an audit log.',
+            },
+            {
+              title: 'Production readiness',
+              text: 'Spring Boot Actuator health checks, Micrometer + Prometheus metrics, structured JSON logs with request ids, data retention with daily rollups.',
+            },
             {
               title: 'Games & algorithms',
               text: 'Three vanilla-JS canvas games with Aseprite pixel art and synthesised 8-bit sound. In Hive Mind you compete with a hive driven by the Bees Algorithm.',
@@ -272,6 +286,7 @@ export const content: Record<Lang, Content> = {
           shotKind: 'wide',
           shots: [
             { id: 'ps-dashboard', caption: 'Analytics dashboard' },
+            { id: 'ps-admin', caption: 'Admin panel — moderation and server metrics (admin only, so no public link)' },
             { id: 'ps-hive-mind', caption: 'Hive Mind — against the Bees Algorithm' },
             { id: 'ps-stack-tower', caption: 'Stack Tower' },
             { id: 'ps-memory-flip', caption: 'Memory Flip' },
@@ -609,11 +624,25 @@ export const content: Record<Lang, Content> = {
           title: 'PlayStats — gry z analityką',
           meta: 'Projekt własny · demo online',
           summary:
-            'Platforma minigier z rankingami i analityką. Gracze grają w pikselowe gry HTML5, wyniki i zdarzenia trafiają do API w Spring Boot, a dashboard w React pokazuje rozgrywki, odsetek ukończeń i lejek porzuceń.',
+            'Platforma minigier z rankingami, analityką na żywo i panelem administratora. Gracze grają w pikselowe gry HTML5, wyniki i zdarzenia trafiają do API w Spring Boot, a dashboard w React odświeża się w chwili, gdy ktoś gra.',
           highlights: [
-            { title: 'Backend w Javie', text: 'Java 21, Spring Boot 4, Spring Security z JWT, PostgreSQL z migracjami Flyway, dokumentacja OpenAPI.' },
-            { title: 'Uczciwe wyniki', text: 'Walidacja po stronie serwera, sesje gry przeciw oszustwom, limity zapytań i request guard; rankingi globalne i tygodniowe.' },
-            { title: 'Dashboard analityczny', text: 'React 19, TypeScript i Recharts: rozgrywki dziennie, odsetek ukończeń, lejek porzuceń, najlepsi gracze.' },
+            {
+              title: 'Backend w Javie',
+              text: 'Java 21, Spring Boot 4, Spring Security z JWT i rolami gracz / admin, PostgreSQL z Flyway; JPA do CRUD i czysty SQL (JdbcClient) do raportów; dokumentacja OpenAPI.',
+            },
+            {
+              title: 'Uczciwe wyniki',
+              text: 'Serwer sam mierzy czas gry i sprawdza maksymalny wynik, minimalny czas oraz punkty na sekundę; sesje przeciw oszustwom, limity zapytań, rankingi globalne i tygodniowe.',
+            },
+            { title: 'Aktualizacje na żywo', text: 'Server-Sent Events wysyłają nowe wyniki i statystyki do rankingów i dashboardu zaraz po zapisie w bazie.' },
+            {
+              title: 'Dashboard i panel administratora',
+              text: 'React 19, TypeScript i Recharts: rozgrywki dziennie, odsetek ukończeń, lejek porzuceń, aktywność na żywo. Panel tylko dla admina pokazuje liczniki serwera i oznacza podejrzanie szybkie wyniki; usunięcie wyniku to dwa kliknięcia i wpis w logu audytu.',
+            },
+            {
+              title: 'Gotowość produkcyjna',
+              text: 'Health checki Spring Boot Actuator, metryki Micrometer + Prometheus, ustrukturyzowane logi JSON z identyfikatorami żądań, retencja danych z dziennymi agregatami.',
+            },
             {
               title: 'Gry i algorytmy',
               text: 'Trzy gry na canvasie w czystym JS z pixel artem z Aseprite i syntezowanym dźwiękiem 8-bit. W Hive Mind rywalizujesz z ulem sterowanym przez Bees Algorithm.',
@@ -627,6 +656,7 @@ export const content: Record<Lang, Content> = {
           shotKind: 'wide',
           shots: [
             { id: 'ps-dashboard', caption: 'Dashboard analityczny' },
+            { id: 'ps-admin', caption: 'Panel administratora — moderacja i metryki serwera (tylko dla admina, więc bez publicznego linku)' },
             { id: 'ps-hive-mind', caption: 'Hive Mind — przeciw Bees Algorithm' },
             { id: 'ps-stack-tower', caption: 'Stack Tower' },
             { id: 'ps-memory-flip', caption: 'Memory Flip' },

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Project } from '../data/content';
 import { useI18n } from '../i18n';
 import { useSwipe } from '../hooks/useSwipe';
@@ -97,6 +97,20 @@ export function ProjectSlider({ items }: { items: Project[] }) {
     viewportRef.current?.querySelectorAll<HTMLVideoElement>('.slider__slide[aria-hidden="true"] video').forEach((v) => v.pause());
   }, [pos]);
 
+  // The viewport takes the active slide's height (and follows it as images load or the screen
+  // resizes), so a short slide never sits above the empty space of a tall one.
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number>();
+  useLayoutEffect(() => {
+    const slide = trackRef.current?.children[pos] as HTMLElement | undefined;
+    if (!slide) return;
+    const measure = () => setHeight(slide.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(slide);
+    return () => ro.disconnect();
+  }, [pos]);
+
   // Re-enable the transition one frame after a seamless jump.
   useEffect(() => {
     if (animate) return;
@@ -144,8 +158,9 @@ export function ProjectSlider({ items }: { items: Project[] }) {
         </div>
       </div>
 
-      <div className="slider__viewport" ref={viewportRef} {...swipe}>
+      <div className="slider__viewport" ref={viewportRef} style={{ height }} {...swipe}>
         <div
+          ref={trackRef}
           className={`slider__track ${animate ? 'is-animated' : ''}`}
           style={{ transform: `translateX(${-pos * 100}%)` }}
           onTransitionEnd={onTransitionEnd}

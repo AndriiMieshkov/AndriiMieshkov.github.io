@@ -10,8 +10,8 @@ Personal portfolio of Andrii Mieshkov, a Software Engineer based in Kraków. The
 - **Card Duel.** An HTML5 playable ad (PixiJS) built at PlayToMax, embedded and playable in a phone frame.
 - **Non-commercial projects.** A full-width carousel that loops in both directions:
   - Bachelor's thesis: a heart-rate monitor that measures the pulse with the phone camera (Vue.js, NestJS, PostgreSQL, OpenAI API).
-  - PlayStats: a game platform with analytics (Spring Boot, React, PostgreSQL), with live demo links.
-- **University.** Degrees, knowledge by area, key course projects and links to the coursework repositories.
+  - PlayStats: a game platform with live analytics and an admin panel (Spring Boot, React, PostgreSQL, Server-Sent Events), with live demo links.
+- **University.** Degrees, knowledge by area and key course projects.
 - Experience, skills, languages, interests and contact details.
 
 ## How it's built
@@ -45,9 +45,9 @@ The site is a single-page app with no UI framework or CSS library. Layout, anima
   - Semantic landmarks and headings, a skip link, visible focus states and labelled icon buttons.
   - The lightbox is a native `<dialog>` and works with the keyboard.
   - `prefers-reduced-motion` is respected.
-- **Responsive layout:** tested from 320 px phones up to 1920 px desktops, with no horizontal overflow.
+- **Responsive layout:** tested on 13 device sizes, from 320 px phones and phones in landscape up to 2560 px desktops, with no horizontal overflow.
 - **SEO:** meta and Open Graph tags plus JSON-LD `Person` structured data.
-- **Quality checks:** an end-to-end suite (`scripts/qa.mjs`, Playwright) covers 7 screen widths in both languages, all links and assets, the carousel loop, galleries, the embedded game, GitHub Pages subpath hosting and accessibility basics.
+- **Quality checks:** an end-to-end suite (`scripts/qa.mjs`, Playwright) covers 13 device sizes in both languages, Polish localization, all links and assets, the carousel loop, galleries, the demo video, the embedded game, GitHub Pages subpath hosting and accessibility basics.
 
 ## Structure
 
@@ -60,6 +60,7 @@ src/
 public/
   img/                    optimized WebP screenshots
   play/card-duel/         playable ad build
+  video/                  compressed demo video
 scripts/optimize_images.py   screenshot → responsive WebP + blur placeholder pipeline
 scripts/qa.mjs               end-to-end QA suite
 .github/workflows/        build & deploy to GitHub Pages

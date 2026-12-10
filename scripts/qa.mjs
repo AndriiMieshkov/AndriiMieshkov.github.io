@@ -97,11 +97,19 @@ for (const [w, h, landscape] of DEVICES) for (const lang of ['en', 'pl']) {
     const vis = document.querySelector('.slider__slide[aria-hidden="false"]');
     return { title: vis?.querySelector('h3')?.textContent, count: document.querySelector('.slider__count').textContent.trim(), tr: document.querySelector('.slider__track').style.transform, visible: document.querySelectorAll('.slider__slide[aria-hidden="false"]').length };
   });
+  const fit = () => p.evaluate(() => {
+    const v = document.querySelector('.slider__viewport').getBoundingClientRect().height;
+    const a = document.querySelector('.slider__slide[aria-hidden="false"]').getBoundingClientRect().height;
+    return Math.abs(v - a) < 2;
+  });
+  await p.waitForTimeout(700);
+  ok('slider height fits the thesis slide', await fit());
   let s0 = await state();
   ok('slider starts on thesis', s0.title?.startsWith('Heart Rate') && s0.count.startsWith('01'), JSON.stringify(s0));
   const next = p.locator('.slider__nav button').last(), prev = p.locator('.slider__nav button').nth(0);
   await next.click(); await p.waitForTimeout(900);
   let s1 = await state(); ok('next → PlayStats', s1.title?.startsWith('PlayStats'), JSON.stringify(s1));
+  ok('slider height grows to fit PlayStats', await fit());
   await next.click(); await p.waitForTimeout(900);
   let s2 = await state(); ok('next from last loops to first (seamless jump back to real slide)', s2.title?.startsWith('Heart Rate') && s2.tr === 'translateX(-100%)', JSON.stringify(s2));
   await prev.click(); await p.waitForTimeout(900);
@@ -117,7 +125,8 @@ for (const [w, h, landscape] of DEVICES) for (const lang of ['en', 'pl']) {
   ok('hidden & clone slides are inert', inertOk);
   // viewer + lightbox inside slide
   await p.click('.slider__slide[aria-hidden="false"] .viewer__thumbs button:nth-child(2)');
-  ok('viewer thumbnail switches', (await p.textContent('.slider__slide[aria-hidden="false"] .viewer__caption')).includes('Hive Mind'));
+  ok('viewer thumbnail switches', (await p.textContent('.slider__slide[aria-hidden="false"] .viewer__caption')).includes('Admin panel'));
+  ok('no public link to the admin panel', !(await p.evaluate(() => [...document.querySelectorAll('a[href]')].some((a) => a.href.includes('/admin')))));
   await p.click('.slider__slide[aria-hidden="false"] .viewer__stage'); await p.waitForTimeout(400);
   const lbOpen = await p.evaluate(() => [...document.querySelectorAll('dialog.lightbox')].some((d) => d.open));
   ok('viewer lightbox opens', lbOpen);
