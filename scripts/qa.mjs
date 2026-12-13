@@ -85,6 +85,13 @@ for (const [w, h, landscape] of DEVICES) for (const lang of ['en', 'pl']) {
   ok(`external links reachable (${ext.length})`, extBad.length === 0, extBad.join(' | '));
   ok('external links use noreferrer', await p.evaluate(() => [...document.querySelectorAll('a[target=_blank]')].every((a) => a.rel.includes('noreferrer'))));
   ok('no phone number on page', !(await p.evaluate(() => document.body.innerText.includes('792'))));
+  const meta = await p.evaluate(() => ({
+    og: [...document.querySelectorAll('meta[property^="og:image"]:not([property$="type"]):not([property$="width"]):not([property$="height"]):not([property$="alt"]), meta[name="twitter:image"], meta[property="og:url"]')].map((m) => m.content),
+    html: document.documentElement.outerHTML,
+  }));
+  ok('link-preview URLs are absolute', meta.og.length >= 3 && meta.og.every((u) => u.startsWith('https://')), meta.og.join(' '));
+  ok('link-preview image exists', (await p.request.get(BASE + 'og-image.jpg')).status() === 200);
+  ok('no "frontend-focused" wording', !/frontend[- ]focused/i.test(meta.html));
   await p.close();
 }
 

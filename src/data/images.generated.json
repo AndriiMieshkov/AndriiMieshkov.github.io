@@ -207,11 +207,11 @@
  },
  "ps-hive-mind": {
   "widths": [
-   612
+   432
   ],
-  "width": 612,
-  "height": 640,
-  "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBQCdASoUABUAPu1qrFEppaQiqAqpMB2JaAC98L/BguJBldpAALjDtVUlyVmJ7gjc0AD+71A1xsMyrLZyONA/47NaFEDLmmBf6T5MX9pNxhRxCqpYkpJpyZD0upYDT5pd2fZhXXVduzJrXmPZO8ZeF0gI8Xd/jNlMSoUyxgsRLbJYjnSIxNRWhefw1fxym9AAAA=="
+  "width": 432,
+  "height": 574,
+  "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoUABsAPuFWpU2opKOiN/qoARAcCWppHwA3mbsZcZcH2QIwmwAA/trd+TxgqGj1b3J+sg/9etLc3Yq6MD4ZopSHUUyodQCYKWzw6vQzxKJ/ORH0O4CTEC36c++VjY7e4mRR5EHWgUGKA4OAAAA="
  },
  "ps-stack-tower": {
   "widths": [
@@ -248,5 +248,14 @@
   "width": 1137,
   "height": 882,
   "placeholder": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAgCdASoUABAAPu1iqU2ppaOiMAgBMB2JaQAAeyAA/vB/cjCozMStLwAAAA=="
+ },
+ "ps-queen-bees": {
+  "widths": [
+   640,
+   917
+  ],
+  "width": 917,
+  "height": 812,
+  "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoUABIAPu1qrFEppaQiqAqpMB2JQBj/6tgFlS4zXmz/3CTx2A3kAAD+5pJNh6kIul/ulYqds8t+NE5PJwLlOMVrHEd/o/pACGGDdwgoZMZjW8NFJJGPi5APCCOh7u5Ax7/8YHSsmzO0czAdk840Z9xoO3FBaHPCk84/QkKAkRwaB3+0Qah7qYWxljQAAA=="
  }
 }

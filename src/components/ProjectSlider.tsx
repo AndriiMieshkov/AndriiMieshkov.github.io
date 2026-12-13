@@ -82,14 +82,30 @@ export function ProjectSlider({ items }: { items: Project[] }) {
     setPos(i + 1);
   };
 
-  const onTransitionEnd = (e: React.TransitionEvent) => {
-    if (e.target !== e.currentTarget) return;
+  // Finish a move: unlock, and if we landed on a clone, jump (without animation) to the real slide.
+  const posRef = useRef(pos);
+  posRef.current = pos;
+  const settle = useCallback(() => {
     busy.current = false;
-    if (pos === 0 || pos === n + 1) {
+    const p = posRef.current;
+    if (p === 0 || p === n + 1) {
       setAnimate(false);
-      setPos(pos === 0 ? n : 1);
+      setPos(p === 0 ? n : 1);
     }
+  }, [n]);
+
+  const onTransitionEnd = (e: React.TransitionEvent) => {
+    if (e.target === e.currentTarget) settle();
   };
+
+  // transitionend can be skipped (reduced motion, a hidden tab, an interrupted transition), so a
+  // timer settles the move anyway; the slide animation takes 600 ms. Settling twice is harmless.
+  useEffect(() => {
+    if (!busy.current) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const id = setTimeout(settle, reduced ? 0 : 700);
+    return () => clearTimeout(id);
+  }, [pos, settle]);
 
   // Stop videos in slides that just went out of view.
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -117,14 +133,6 @@ export function ProjectSlider({ items }: { items: Project[] }) {
     const id = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
     return () => cancelAnimationFrame(id);
   }, [animate]);
-
-  // With reduced motion there is no transitionend, so release the lock and fix clones directly.
-  useEffect(() => {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    busy.current = false;
-    if (pos === 0) setPos(n);
-    if (pos === n + 1) setPos(1);
-  }, [pos, n]);
 
   const swipe = useSwipe(go, 50);
   const onKeyDown = (e: React.KeyboardEvent) => {
